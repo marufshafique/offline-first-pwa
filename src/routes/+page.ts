@@ -1,5 +1,5 @@
 import type { PageLoad } from './$types';
-import type { Movie } from '../models/Movie';
+import type { Movie } from '#lib/models/Movie';
 export const ssr = false;
 
 type NowPlayingResponse = {

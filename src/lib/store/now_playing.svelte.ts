@@ -1,4 +1,4 @@
-import { Movie } from '../models/Movie';
+import { Movie } from '#lib/models/Movie';
 
 class NowPlayingStore {
 	movies = $state<Movie[]>([]);
