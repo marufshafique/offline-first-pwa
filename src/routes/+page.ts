@@ -1,5 +1,7 @@
 import type { PageLoad } from './$types';
 import type { Movie } from '#lib/models/Movie';
+import axios from 'axios';
+import tmdbApi from '#lib/plugins/axios';
 export const ssr = false;
 
 type NowPlayingResponse = {
@@ -9,16 +11,26 @@ type NowPlayingResponse = {
 	total_results: number;
 };
 
-export const load: PageLoad = async ({ fetch }) => {
+export const load: PageLoad = async () => {
 	const apiKey = import.meta.env.VITE_TMDB_API_KEY;
 
-	const response = await fetch(
-		`https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1&api_key=${apiKey}`
-	);
+	try {
+		const { data } = await tmdbApi.get<NowPlayingResponse>('/movie/now_playing', {
+			params: {
+				language: 'en-US',
+				page: 1,
+				api_key: apiKey
+			}
+		});
 
-	if (!response.ok) {
-		throw new Error(`TMDB request failed: ${response.status} ${response.statusText}`);
+		return data;
+	} catch (error) {
+		if (axios.isAxiosError(error)) {
+			throw new Error(
+				`TMDB request failed: ${error.response?.status ?? 'unknown'} ${error.response?.statusText ?? error.message}`
+			);
+		}
+
+		throw error;
 	}
-
-	return (await response.json()) as NowPlayingResponse;
 };
