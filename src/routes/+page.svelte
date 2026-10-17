@@ -1,6 +1,20 @@
+<script lang="ts">
+	import type { PageProps } from './$types';
+	import { Movie } from '../models/Movie';
+	import { nowPlayingStore } from '../store/now_playing.svelte';
+
+	const { data }: PageProps = $props();
+
+	$effect(() => {
+		if (data?.results) {
+			nowPlayingStore.insertMany(data.results.map((m) => new Movie(m)));
+		}
+	});
+</script>
+
 <svelte:head>
-	<title>Home</title>
-	<meta name="description" content="Svelte demo app" />
+	<title>Svelte PWA</title>
+	<meta name="description" content="Svelte PWA app" />
 </svelte:head>
 
 <section>
