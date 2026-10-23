@@ -20,9 +20,3 @@ class CrewStore extends BaseStore<Crew, 'id'> {
 }
 
 export const crewStore = new CrewStore();
-
-$effect.root(() => {
-	$effect(() => {
-		console.log('[CrewStore]', $state.snapshot(crewStore.data));
-	});
-});

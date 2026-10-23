@@ -37,19 +37,6 @@ export const load: PageLoad = async ({ params }) => {
 		moviesStore.insert(detailsRes.data);
 		crewStore.insert(creditsRes.data.crew.map((c) => ({ ...c, movie_id: detailsRes.data.id })));
     castStore.insert(creditsRes.data.cast.map((c) => ({ ...c, movie_id: detailsRes.data.id })));
-
-		const cast = [...(creditsRes.data.cast ?? [])].sort((a, b) => a.order - b.order).slice(0, 15);
-
-		// Prefer director / writers for the crew strip like TMDB
-		const crew = creditsRes.data.crew ?? [];
-		const pickJobs = ['Director', 'Screenplay', 'Story', 'Writer', 'Novel'];
-		const featuredCrew = pickJobs.flatMap((job) => crew.filter((c) => c.job === job)).slice(0, 6);
-		const crewDisplay = featuredCrew.length > 0 ? featuredCrew : crew.slice(0, 6);
-
-		return {
-			cast,
-			crew: crewDisplay,
-		};
 	} catch (error) {
 		if (axios.isAxiosError(error)) {
 			throw new Error(

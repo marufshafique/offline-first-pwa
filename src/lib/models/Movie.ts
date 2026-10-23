@@ -90,4 +90,62 @@ export class Movie {
 		const m = this.runtime % 60;
 		return h > 0 ? `${h}h ${m}m` : `${m}m`;
 	}
+
+	get formattedReleaseDate(): string {
+		if (!this.release_date) {
+			return '';
+		}
+
+		const d = new Date(this.release_date);
+		if (Number.isNaN(d.getTime())) {
+			return this.release_date;
+		}
+
+		const mm = String(d.getMonth() + 1).padStart(2, '0');
+		const dd = String(d.getDate()).padStart(2, '0');
+		const yyyy = d.getFullYear();
+
+		return `${mm}/${dd}/${yyyy}`;
+	}
+
+	get genreText(): string {
+		if (!this.genres?.length) {
+			return '';
+		}
+
+		const names = this.genres.map((g) => g.name);
+		if (names.length === 2) {
+			return names.join(' and ');
+		}
+
+		if (names.length > 2) {
+			return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+		}
+
+		return names[0];
+	}
+
+	get scoreColor(): string {
+		if (this.vote_average >= 7) {
+			return '#21d07a';
+		}
+
+		if (this.vote_average >= 4) {
+			return '#d2d531';
+		}
+
+		return '#db2360';
+	}
+
+	get scoreTrack(): string {
+		if (this.vote_average >= 7) {
+			return '#204529';
+		}
+
+		if (this.vote_average >= 4) {
+			return '#423d0f';
+		}
+
+		return '#571435';
+	}
 }

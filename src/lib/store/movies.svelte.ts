@@ -11,8 +11,8 @@ class MoviesStore extends BaseStore<Movie, 'id'> {
 
 export const moviesStore = new MoviesStore();
 
-$effect.root(() => {
-	$effect(() => {
-		console.log('[MoviesStore]', $state.snapshot(moviesStore.data));
-	});
-});
+// $effect.root(() => {
+// 	$effect(() => {
+// 		console.log('[MoviesStore]', $state.snapshot(moviesStore.data));
+// 	});
+// });

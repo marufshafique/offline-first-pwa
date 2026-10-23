@@ -10,9 +10,3 @@ class CastStore extends BaseStore<Cast, 'id'> {
 }
 
 export const castStore = new CastStore();
-
-$effect.root(() => {
-  $effect(() => {
-    console.log('[CastStore]', $state.snapshot(castStore.data));
-  });
-});

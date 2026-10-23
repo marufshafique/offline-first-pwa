@@ -14,9 +14,3 @@ class ShowsStore extends BaseStore<Show, 'id'> {
 }
 
 export const showsStore = new ShowsStore();
-
-$effect.root(() => {
-	$effect(() => {
-		console.log('[showsStore]', $state.snapshot(showsStore.data));
-	});
-});

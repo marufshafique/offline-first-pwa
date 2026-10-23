@@ -20,38 +20,6 @@
 		movie?.backdrop_path ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}` : null
 	);
 
-	function formatRelease(dateStr: string): string {
-		if (!dateStr) return movie?.release_date ?? '';
-		const d = new Date(dateStr);
-		if (Number.isNaN(d.getTime())) return movie?.release_date ?? '';
-		const mm = String(d.getMonth() + 1).padStart(2, '0');
-		const dd = String(d.getDate()).padStart(2, '0');
-		const yyyy = d.getFullYear();
-		return `${mm}/${dd}/${yyyy}`;
-	}
-
-	function genreText(): string {
-		if (!movie?.genres?.length) return '';
-		const names = movie.genres.map((g) => g.name);
-		if (names.length === 2) return names.join(' and ');
-		if (names.length > 2) {
-			return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
-		}
-		return names[0];
-	}
-
-	function scoreColor(score: number): string {
-		if (score >= 7) return '#21d07a';
-		if (score >= 4) return '#d2d531';
-		return '#db2360';
-	}
-
-	function scoreTrack(score: number): string {
-		if (score >= 7) return '#204529';
-		if (score >= 4) return '#423d0f';
-		return '#571435';
-	}
-
 	function crewJobs(name: string): string {
 		const jobs = crew.filter((c) => c.name === name).map((c) => c.job);
 		return [...new Set(jobs)].join(', ');
@@ -99,10 +67,10 @@
 						</h1>
 
 						<div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-gray-200">
-							<span>{formatRelease(movie.release_date)}</span>
+							<span>{movie.formattedReleaseDate}</span>
 							<span>({movie.origin_country?.[0]})</span>
 							<span class="mx-1">•</span>
-							<span>{genreText()}</span>
+							<span>{movie.genreText}</span>
 							{#if movie.runtime}
 								<span class="mx-1">•</span>
 								<span>{movie.formattedRuntime}</span>
@@ -114,7 +82,7 @@
 							<div class="flex items-center gap-2.5">
 								<div
 									class="relative flex h-17 w-17 items-center justify-center rounded-full bg-[#081c22]"
-									style={`background: conic-gradient(${scoreColor(movie.vote_average)} ${movie.vote_average * 36}deg, ${scoreTrack(movie.vote_average)} 0deg)`}
+									style={`background: conic-gradient(${movie.scoreColor} ${movie.vote_average * 36}deg, ${movie.scoreTrack} 0deg)`}
 								>
 									<div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#081c22]">
 										<span class="text-xl font-bold text-white">
