@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { TvShow } from '#lib/models/TvShow';
+	import type { Show } from '#lib/models/Show';
 
-	let { show }: { show: TvShow } = $props();
+	let { show }: { show: Show } = $props();
 </script>
 
 <div class="overflow-hidden rounded-lg bg-white shadow">

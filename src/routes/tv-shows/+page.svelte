@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { tvShowsStore } from '#lib/store/tv_shows.svelte';
+	import { showsStore } from '#lib/store/shows.svelte';
 	import TvShowCard from '#lib/components/TvShowCard.svelte';
 
-	const tvShows = $derived(tvShowsStore.getAll() ?? []);
+	const tvShows = $derived(showsStore.getAll() ?? []);
 </script>
 
 <svelte:head>

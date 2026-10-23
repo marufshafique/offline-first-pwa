@@ -1,7 +1,7 @@
 import type { PageLoad } from './$types';
 import axios from 'axios';
 import tmdbApi from '#lib/plugins/axios';
-import { tvShowsStore } from '#lib/store/tv_shows.svelte.ts';
+import { showsStore } from '#lib/store/shows.svelte.ts';
 export const ssr = false;
 
 export const load: PageLoad = async () => {
@@ -16,7 +16,7 @@ export const load: PageLoad = async () => {
 			}
 		});
 
-    tvShowsStore.insert(data.results);
+		showsStore.insert(data.results);
 	} catch (error) {
 		if (axios.isAxiosError(error)) {
 			throw new Error(

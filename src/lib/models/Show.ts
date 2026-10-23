@@ -1,4 +1,4 @@
-export class TvShow {
+export class Show {
 	adult: boolean;
 	backdrop_path: string | null;
 	genre_ids: number[];
@@ -14,7 +14,7 @@ export class TvShow {
 	vote_average: number;
 	vote_count: number;
 
-	constructor(data: TvShow) {
+	constructor(data: Show) {
 		this.adult = data.adult;
 		this.backdrop_path = data.backdrop_path;
 		this.genre_ids = data.genre_ids;
