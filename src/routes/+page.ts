@@ -2,6 +2,7 @@ import type { PageLoad } from './$types';
 import type { Movie } from '#lib/models/Movie';
 import axios from 'axios';
 import tmdbApi from '#lib/plugins/axios';
+import { nowPlayingStore } from '#lib/store/now_playing.svelte.ts';
 export const ssr = false;
 
 type NowPlayingResponse = {
@@ -23,7 +24,7 @@ export const load: PageLoad = async () => {
 			}
 		});
 
-		return data;
+    nowPlayingStore.insert(data.results);
 	} catch (error) {
 		if (axios.isAxiosError(error)) {
 			throw new Error(

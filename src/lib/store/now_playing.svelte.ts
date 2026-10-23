@@ -14,9 +14,3 @@ class NowPlayingStore extends BaseStore<Movie, 'id'> {
 }
 
 export const nowPlayingStore = new NowPlayingStore();
-
-$effect.root(() => {
-	$effect(() => {
-		console.log('[nowPlayingStore]', $state.snapshot(nowPlayingStore.data));
-	});
-});
