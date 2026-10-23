@@ -4,6 +4,8 @@ export type ModelConstructor<T> = new (data: T) => T;
 
 export type WhereOperator = '=' | '==' | '===' | '!=' | '!==' | '>' | '>=' | '<' | '<=';
 
+export type SortDirection = 'asc' | 'desc';
+
 function matches<T>(item: T, field: keyof T, op: WhereOperator, value: unknown): boolean {
 	const actual = item[field];
 
@@ -50,6 +52,72 @@ export class StoreQuery<T> extends Array<T> {
 		const source: T[] = Array.from(this);
 		const filtered = source.filter((item) => matches(item, field, op, expected));
 		return new StoreQuery(filtered);
+	}
+
+	orderBy<F extends keyof T>(field: F, direction: SortDirection = 'asc'): StoreQuery<T> {
+		const source: T[] = Array.from(this);
+		const dir = direction === 'desc' ? -1 : 1;
+
+		source.sort((a, b) => {
+			const av = a[field];
+			const bv = b[field];
+
+			if (av == null && bv == null) return 0;
+			if (av == null) return 1;
+			if (bv == null) return -1;
+			if (av < bv) return -1 * dir;
+			if (av > bv) return 1 * dir;
+			return 0;
+		});
+
+		return new StoreQuery(source);
+	}
+
+	sort(compareFn?: (a: T, b: T) => number): this;
+	sort<F extends keyof T>(field: F, direction?: SortDirection): this;
+	sort<F extends keyof T>(
+		fieldOrFn?: F | ((a: T, b: T) => number),
+		direction: SortDirection = 'asc'
+	): this {
+		if (typeof fieldOrFn === 'function' || fieldOrFn === undefined) {
+			Array.prototype.sort.call(this, fieldOrFn as ((a: T, b: T) => number) | undefined);
+			return this;
+		}
+		return this.orderByInPlace(fieldOrFn, direction);
+	}
+
+	private orderByInPlace<F extends keyof T>(field: F, direction: SortDirection = 'asc'): this {
+		const dir = direction === 'desc' ? -1 : 1;
+
+		Array.prototype.sort.call(this, (a: T, b: T) => {
+			const av = a[field];
+			const bv = b[field];
+
+			if (av == null && bv == null) return 0;
+			if (av == null) return 1;
+			if (bv == null) return -1;
+			if (av < bv) return -1 * dir;
+			if (av > bv) return 1 * dir;
+			return 0;
+		});
+
+		return this;
+	}
+
+	sortBy<F extends keyof T>(field: F, direction: SortDirection = 'asc'): StoreQuery<T> {
+		return this.orderBy(field, direction);
+	}
+
+	limit(count: number): StoreQuery<T> {
+		if (count < 0) {
+			return new StoreQuery<T>([]);
+		}
+
+		return new StoreQuery<T>(Array.from(this).slice(0, count));
+	}
+
+	take(count: number): StoreQuery<T> {
+		return this.limit(count);
 	}
 
 	first(): T | undefined {

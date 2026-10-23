@@ -3,13 +3,18 @@
 	import TopBilledCast from '#lib/components/TopBilledCast.svelte';
 	import { moviesStore } from '#lib/store/movies.svelte.ts';
 	import type { Movie } from '#lib/models/Movie.ts';
+	import { castStore } from '#lib/store/cast.svelte.ts';
+	import { crewStore } from '#lib/store/crew.svelte.ts';
 
-	const { data, params }: PageProps = $props();
+	const { params }: PageProps = $props();
 
 	const movie = $derived(moviesStore.get(Number(params.id)) ?? ({} as Movie));
 
-	const cast = $derived(data.cast ?? []);
-	const crew = $derived(data.crew ?? []);
+	const crew = $derived(crewStore.featuredCrew() ?? []);
+
+	const cast = $derived(
+		castStore.query().where('movie_id', Number(params.id)).sort('order').take(15) ?? []
+	);
 
 	const backgroundImage = $derived(
 		movie?.backdrop_path ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}` : null
