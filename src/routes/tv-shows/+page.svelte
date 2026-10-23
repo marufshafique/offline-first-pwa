@@ -3,10 +3,6 @@
 	import TvShowCard from '#lib/components/TvShowCard.svelte';
 
 	const tvShows = $derived(tvShowsStore.getAll() ?? []);
-
-	$effect(() => {
-		console.log('Popular TV shows:', tvShows);
-	});
 </script>
 
 <svelte:head>

@@ -1,12 +1,8 @@
 <script lang="ts">
-	import { nowPlayingStore } from '#lib/store/now_playing.svelte';
+	import { moviesStore } from '#lib/store/movies.svelte';
 	import MovieCard from '#lib/components/MovieCard.svelte';
 
-	const movies = $derived(nowPlayingStore.getAll() ?? []);
-
-	$effect(() => {
-		console.log('Now Playing movies:', movies);
-	});
+	const movies = $derived(moviesStore.getAll() ?? []);
 </script>
 
 <svelte:head>
