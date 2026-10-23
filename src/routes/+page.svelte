@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { Movie } from '#lib/models/Movie';
 	import { nowPlayingStore } from '#lib/store/now_playing.svelte';
 	import MovieCard from '#lib/components/MovieCard.svelte';
 
@@ -8,7 +7,9 @@
 
 	$effect(() => {
 		if (data?.results) {
-			nowPlayingStore.insertMany(data.results.map((m) => new Movie(m)));
+			for (const m of data.results) {
+				nowPlayingStore.insert(m);
+			}
 		}
 	});
 </script>

@@ -8,8 +8,8 @@
 </script>
 
 <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur">
-	<div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
-		<a href="/" class="flex items-center gap-2.5">
+	<div class="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3">
+		<a href="/" class="flex items-center gap-2.5 justify-self-start">
 			<span
 				class="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-red-500 to-orange-500 text-lg shadow-lg shadow-red-500/25"
 			>
@@ -23,7 +23,7 @@
 			</span>
 		</a>
 
-		<nav class="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1">
+		<nav class="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 justify-self-center">
 			{#each links as link (link.href)}
 				{@const active =
 					link.href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(link.href)}
@@ -35,13 +35,6 @@
 				</a>
 			{/each}
 		</nav>
-
-		<div class="hidden items-center sm:flex">
-			<span
-				class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300"
-			>
-				● 10 movies loaded
-			</span>
-		</div>
+		<div class="justify-self-end"></div>
 	</div>
 </header>
