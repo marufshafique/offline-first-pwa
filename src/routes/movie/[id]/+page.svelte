@@ -161,7 +161,6 @@
 		</div>
 	</section>
 
-	<!-- BODY — white like TMDB -->
 	<section class="bg-white text-gray-900">
 		<div class="mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 lg:grid-cols-[1fr_260px] lg:px-10">
 			<TopBilledCast {cast} />
