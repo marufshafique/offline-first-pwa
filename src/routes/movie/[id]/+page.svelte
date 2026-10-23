@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import TopBilledCast from '#lib/components/TopBilledCast.svelte';
+	import MovieDetailsAside from '#lib/components/MovieDetailsAside.svelte';
 	import { moviesStore } from '#lib/store/movies.svelte.ts';
 	import type { Movie } from '#lib/models/Movie.ts';
 	import { castStore } from '#lib/store/cast.svelte.ts';
@@ -9,9 +10,7 @@
 	const { params }: PageProps = $props();
 
 	const movie = $derived(moviesStore.get(Number(params.id)) ?? ({} as Movie));
-
 	const crew = $derived(crewStore.featuredCrew() ?? []);
-
 	const cast = $derived(
 		castStore.query().where('movie_id', Number(params.id)).sort('order').take(15) ?? []
 	);
@@ -167,45 +166,7 @@
 		<div class="mx-auto grid w-full max-w-7xl gap-8 px-6 py-8 lg:grid-cols-[1fr_260px] lg:px-10">
 			<TopBilledCast {cast} />
 
-			<aside class="space-y-6 text-[15px]">
-				<div>
-					<p class="font-bold text-black">Status</p>
-					<p class="text-gray-700">{movie.status}</p>
-				</div>
-
-				<div>
-					<p class="font-bold text-black">Original Language</p>
-					<p class="text-gray-700">
-						{movie.original_language === 'en' ? 'English' : movie.original_language.toUpperCase()}
-					</p>
-				</div>
-
-				<div>
-					<p class="font-bold text-black">Budget</p>
-					<p class="text-gray-700">
-						{movie.budget
-							? new Intl.NumberFormat('en-US', {
-									style: 'currency',
-									currency: 'USD',
-									maximumFractionDigits: 0
-								}).format(movie.budget)
-							: '-'}
-					</p>
-				</div>
-
-				<div>
-					<p class="font-bold text-black">Revenue</p>
-					<p class="text-gray-700">
-						{movie.revenue
-							? new Intl.NumberFormat('en-US', {
-									style: 'currency',
-									currency: 'USD',
-									maximumFractionDigits: 0
-								}).format(movie.revenue)
-							: '-'}
-					</p>
-				</div>
-			</aside>
+			<MovieDetailsAside {movie} />
 		</div>
 	</section>
 {/if}

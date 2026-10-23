@@ -6,8 +6,8 @@
 </script>
 
 <svelte:head>
-	<title>Svelte PWA</title>
-	<meta name="description" content="Svelte PWA app" />
+	<title>Movies - Svelte PWA</title>
+	<meta name="description" content="Now Playing Movies" />
 </svelte:head>
 
 <section class="mx-auto w-full max-w-6xl px-4 py-8">
