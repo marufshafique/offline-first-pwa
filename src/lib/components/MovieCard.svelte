@@ -4,7 +4,10 @@
 	let { movie }: { movie: Movie } = $props();
 </script>
 
-<div class="overflow-hidden rounded-lg bg-white shadow">
+<a
+	href={`/movie/${movie.id}`}
+	class="block overflow-hidden rounded-lg bg-white shadow transition-all hover:-translate-y-1 hover:shadow-xl"
+>
 	{#if movie.poster_path}
 		<img
 			src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
@@ -19,4 +22,4 @@
 			{movie.release_date} · ⭐ {movie.vote_average.toFixed(1)}
 		</p>
 	</div>
-</div>
+</a>
