@@ -8,6 +8,7 @@ export class Crew {
 	known_for_department: string;
 	name: string;
 	original_name: string;
+	movie_id?: number;
 	popularity: number;
 	profile_path: string | null;
 
@@ -23,5 +24,6 @@ export class Crew {
 		this.original_name = data.original_name;
 		this.popularity = data.popularity;
 		this.profile_path = data.profile_path;
+		this.movie_id = data.movie_id;
 	}
 }

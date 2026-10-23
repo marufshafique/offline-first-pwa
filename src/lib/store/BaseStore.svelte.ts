@@ -18,6 +18,7 @@ export default abstract class BaseStore<
 
 	insert(item: T | T[]): void {
 		const items = Array.isArray(item) ? item : [item];
+
 		for (const entry of items) {
 			const key = this.getKey(entry);
 			this.data[key] = new this.Model(entry);
