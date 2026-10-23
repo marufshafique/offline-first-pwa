@@ -2,7 +2,7 @@
 	import { nowPlayingStore } from '#lib/store/now_playing.svelte';
 	import MovieCard from '#lib/components/MovieCard.svelte';
 
-	const movies = $derived(nowPlayingStore.getAll());
+	const movies = $derived(nowPlayingStore.getAll() ?? []);
 
 	$effect(() => {
 		console.log('Now Playing movies:', movies);

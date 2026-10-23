@@ -1,21 +1,14 @@
 import type { PageLoad } from './$types';
-import type { TvShow } from '#lib/models/TvShow';
 import axios from 'axios';
 import tmdbApi from '#lib/plugins/axios';
+import { tvShowsStore } from '#lib/store/tv_shows.svelte.ts';
 export const ssr = false;
-
-type PopularTvResponse = {
-	page: number;
-	results: TvShow[];
-	total_pages: number;
-	total_results: number;
-};
 
 export const load: PageLoad = async () => {
 	const apiKey = import.meta.env.VITE_TMDB_API_KEY;
 
 	try {
-		const { data } = await tmdbApi.get<PopularTvResponse>('/tv/popular', {
+		const { data } = await tmdbApi.get('/tv/popular', {
 			params: {
 				language: 'en-US',
 				page: 1,
@@ -23,7 +16,7 @@ export const load: PageLoad = async () => {
 			}
 		});
 
-		return data;
+    tvShowsStore.insert(data.results);
 	} catch (error) {
 		if (axios.isAxiosError(error)) {
 			throw new Error(
