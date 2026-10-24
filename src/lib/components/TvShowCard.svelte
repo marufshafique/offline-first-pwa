@@ -4,7 +4,10 @@
 	let { show }: { show: Show } = $props();
 </script>
 
-<div class="overflow-hidden rounded-lg bg-white shadow">
+<a
+	href={`/tv/${show.id}`}
+	class="block overflow-hidden rounded-lg bg-white shadow transition-all hover:-translate-y-1 hover:shadow-xl"
+>
 	{#if show.poster_path}
 		<img
 			src={`https://image.tmdb.org/t/p/w500${show.poster_path}`}
@@ -19,4 +22,4 @@
 			{show.first_air_date} · ⭐ {show.vote_average.toFixed(1)}
 		</p>
 	</div>
-</div>
+</a>

@@ -9,6 +9,7 @@ export class Crew {
 	name: string;
 	original_name: string;
 	movie_id?: number;
+	show_id?: number;
 	popularity: number;
 	profile_path: string | null;
 
@@ -25,5 +26,6 @@ export class Crew {
 		this.popularity = data.popularity;
 		this.profile_path = data.profile_path;
 		this.movie_id = data.movie_id;
+		this.show_id = data.show_id;
 	}
 }

@@ -11,6 +11,7 @@ export class Cast {
 	original_name: string;
 	popularity: number;
 	movie_id?: number;
+	show_id?: number;
 	profile_path: string | null;
 
 	constructor(data: Cast) {
@@ -27,5 +28,6 @@ export class Cast {
 		this.popularity = data.popularity;
 		this.profile_path = data.profile_path;
 		this.movie_id = data.movie_id;
+		this.show_id = data.show_id;
 	}
 }

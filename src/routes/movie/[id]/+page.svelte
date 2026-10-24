@@ -10,7 +10,7 @@
 	const { params }: PageProps = $props();
 
 	const movie = $derived(moviesStore.get(Number(params.id)) ?? ({} as Movie));
-	const crew = $derived(crewStore.featuredCrew() ?? []);
+	const crew = $derived(crewStore.featuredCrewForMovie(Number(params.id)) ?? []);
 	const cast = $derived(
 		castStore.query().where('movie_id', Number(params.id)).sort('order').take(15) ?? []
 	);

@@ -8,14 +8,20 @@ class CrewStore extends BaseStore<Crew, 'id'> {
 		super(Crew);
 	}
 
-	featuredCrew() {
+	featuredCrewForMovie(movieId: number) {
+		const movieCrew = this.query().where('movie_id', movieId);
 		const pickJobs = ['Director', 'Screenplay', 'Story', 'Writer', 'Novel'];
-		const featuredCrew = pickJobs
-			.flatMap((job) => this.getAll().filter((c) => c.job === job))
-			.slice(0, 6);
-		const crewDisplay = featuredCrew.length > 0 ? featuredCrew : this.getAll().slice(0, 6);
+		const picked = pickJobs.flatMap((job) => movieCrew.filter((c) => c.job === job)).slice(0, 6);
 
-		return crewDisplay;
+		return picked.length > 0 ? picked : movieCrew.slice(0, 6);
+	}
+
+	featuredCrewForShow(showId: number) {
+		const showCrew = this.query().where('show_id', showId);
+		const pickJobs = ['Director', 'Screenplay', 'Story', 'Writer', 'Novel', 'Creator'];
+		const picked = pickJobs.flatMap((job) => showCrew.filter((c) => c.job === job)).slice(0, 6);
+
+		return picked.length > 0 ? picked : showCrew.slice(0, 6);
 	}
 }
 
