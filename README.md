@@ -1,56 +1,30 @@
-# sv
+# Basics — Movies & TV Shows Browser
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Demo app for the article "Building Offline-Capable Web Apps using Vite PWA and Workbox" — a small SvelteKit app for browsing movies and TV shows via the [TMDB API](https://www.themoviedb.org/documentation/api).
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+## Setup
 
 ```sh
-# create a new project
-npx sv create my-app
+yarn install
+cp .env.dist .env
 ```
 
-To recreate this project with the same configuration:
+Add your TMDB API key to `.env`:
 
-```sh
-# recreate this project
-npx sv@1.1.1 create --template demo --types ts --add prettier eslint enhanced-img --install yarn basics
+```
+VITE_TMDB_API_KEY=your_key_here
 ```
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
+Get a key at https://www.themoviedb.org/settings/api (free account required).
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+yarn dev
 ```
 
 ## Building
 
-To create a production version of your app:
-
 ```sh
-npm run build
+yarn build
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
